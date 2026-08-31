@@ -1,0 +1,302 @@
+/* =========================
+   DESKTOP NAVIGATION
+   ========================= */
+
+#main-menu {
+    display: flex;
+    align-items: center;
+    margin: 10px;
+    position: relative;
+    z-index: 10;
+}
+
+#main-menu > ul {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+}
+
+#main-menu li {
+    list-style: none;
+    position: relative;
+}
+
+#main-menu a {
+    color: black;
+    text-decoration: none;
+    font-size: 1em;
+}
+
+#main-menu a:hover {
+    font-style: italic;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+
+/* =========================
+   YOUR PATH DROPDOWN
+   ========================= */
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 230px;
+    background-color: rgb(3, 172, 37);
+    padding: 5px 0;
+    margin: 0;
+    z-index: 20;
+    box-sizing: border-box;
+}
+
+.dropdown-content li {
+    width: 100%;
+}
+
+.dropdown-content a {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 8px 15px;
+    color: black;
+    font-size: 1em;
+    font-weight: 400;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.dropdown-content a:hover {
+    background-color: rgba(3, 172, 37, 0.25);
+    font-style: normal;
+    text-decoration: underline;
+}
+
+
+/* Show dropdown when hovering over Your Path */
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+
+/* =========================
+   HAMBURGER BUTTON
+   ========================= */
+
+#hamburger-input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+#hamburger-menu {
+    width: 30px;
+    height: 25px;
+    display: none;
+    padding: 0;
+    margin: 12px 20px;
+    cursor: pointer;
+    position: relative;
+    z-index: 100;
+}
+
+#hamburger-menu span {
+    display: block;
+    width: 30px;
+    height: 3px;
+    margin-bottom: 6px;
+    background-color: black;
+}
+
+
+/* =========================
+   MOBILE SIDEBAR
+   ========================= */
+
+#sidebar-menu {
+    position: fixed;
+    top: 0;
+    left: -250px;
+    width: 250px;
+    height: 100vh;
+    background-color: rgb(3, 172, 37);
+    transition: left 0.3s ease;
+    padding: 20px;
+    box-sizing: border-box;
+    line-height: 1.5;
+    z-index: 90;
+    overflow-y: auto;
+}
+
+#sidebar-menu h2 {
+    color: black;
+    font-size: 2rem;
+    text-shadow: none;
+    margin-bottom: 20px;
+}
+
+#sidebar-menu ul {
+    padding-left: 0;
+    margin-left: 0;
+}
+
+#sidebar-menu li {
+    list-style: none;
+    line-height: 2.5rem;
+    margin: 0;
+    padding: 0;
+}
+
+#sidebar-menu a {
+    color: black;
+    font-size: 1.3rem;
+    text-decoration: none;
+}
+
+#sidebar-menu a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================
+   MOBILE PATH SUBMENU
+   ========================= */
+
+.mobile-path {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.mobile-path > a {
+    color: black;
+    font-size: 2rem;
+    text-decoration: none;
+}
+
+.mobile-path > a:hover {
+    text-decoration: underline;
+}
+
+#mobile-path-button {
+    border: none;
+    background: none;
+    padding: 0;
+    margin-left: 0;
+    font-family: "Science Gothic", sans-serif;
+    font-size: 1.3rem;
+    color: black;
+    cursor: pointer;
+}
+
+#mobile-path-links {
+    display: none;
+    flex-basis: 100%;
+    padding-left: 15px !important;
+}
+
+#mobile-path-links.open {
+    display: block;
+}
+
+#mobile-path-links li {
+    line-height: 2rem;
+}
+
+/* =========================
+   OVERLAY
+   ========================= */
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #090941;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s, visibility 0.35s;
+    z-index: 80;
+    cursor: pointer;
+}
+
+
+/* =========================
+   OPEN MENU
+   ========================= */
+
+#hamburger-input:checked ~ #sidebar-menu {
+    left: 0;
+}
+
+#hamburger-input:checked ~ .overlay {
+    visibility: visible;
+    opacity: 0.5;
+}
+
+
+/* =========================
+   DESKTOP
+   ========================= */
+
+@media (min-width: 755px) {
+
+    #main-menu {
+        display: flex;
+    }
+
+    #hamburger-menu,
+    #sidebar-menu,
+    .overlay {
+        display: none;
+    }
+
+}
+
+
+/* =========================
+   MOBILE
+   ========================= */
+
+@media (max-width: 754px) {
+
+    #main-menu {
+        display: none;
+    }
+
+    #hamburger-menu {
+        display: block;
+    }
+
+}
+
+
+/* Reset the general list styling inside the navigation */
+#main-menu li {
+    margin: 0;
+    padding: 0;
+    line-height: normal;
+}
+
+#main-menu .dropdown-content li {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    line-height: normal;
+}
+
+#main-menu ul,
+#main-menu li,
+#sidebar-menu ul,
+#sidebar-menu li {
+    margin-left: 0;
+}
+
+#main-menu li,
+#sidebar-menu li {
+    padding: 0;
+}
